@@ -229,6 +229,9 @@ const el = id => document.getElementById(id);
 const formulier = el("formulier"), speler1 = el("speler1"), speler2 = el("speler2");
 const zoekt = el("zoekt"), knop = el("knop"), melding = el("melding");
 const agenda = el("agenda");
+// "8 januari", afgeleid van de editie, zodat de melding vanzelf meegaat.
+const DATUMTEKST = new Date(INSTELLINGEN.editie + "T12:00:00")
+  .toLocaleDateString("nl-NL", { day: "numeric", month: "long" });
 const proefversie = !INSTELLINGEN.scriptUrl;
 const PROEFSLEUTEL = "kotc-proef-" + INSTELLINGEN.editie;
 
@@ -325,7 +328,7 @@ formulier.addEventListener("submit", async gebeurtenis => {
     toonLijst(resultaat);
     melding.textContent = inschrijving.zoekt
       ? "Je staat erop! We koppelen je aan een partner."
-      : "Jullie staan erop! Tot vrijdag.";
+      : "Jullie staan erop! Tot " + DATUMTEKST + ".";
     agenda.hidden = !agendaKlopt;
     formulier.reset();
     speler2.disabled = false;
