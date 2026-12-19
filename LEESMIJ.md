@@ -36,6 +36,7 @@ Rechtsonder op de pagina staat een balkje "Powered by Netlify". Dat hoort bij he
 In `index.html` pas je aan:
 
 - `editie` (onderaan, bij Instellingen): de nieuwe datum, als `jaar-maand-dag`. De lijst begint dan vanzelf leeg; de oude inschrijvingen blijven in het spreadsheet staan.
+- `agenda.ics`: de datum achter `DTSTART` en `DTEND` (en in `UID`), als `jaarmaanddag`. Dit is de afspraak achter de knop "Voeg toe aan agenda". Klopt de datum niet met `editie`, dan verschijnt de knop niet.
 - De datum en tijden in de tekst, en de regel "Ook alvast voor in de agenda".
 - `affiche.jpg`: de datum staat in de afbeelding, dus die vervang je door een nieuwe met dezelfde naam.
 

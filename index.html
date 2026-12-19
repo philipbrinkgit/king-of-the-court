@@ -112,6 +112,14 @@
   .knop:disabled { opacity: 0.6; cursor: default; }
 
   .melding { margin: 14px 0 0; font-weight: 600; min-height: 1.45em; }
+  .agenda {
+    display: block; margin-top: 12px; padding: 12px;
+    text-align: center; font-weight: 600; text-decoration: none;
+    color: var(--wit);
+    border: 2px solid var(--geel);
+    border-radius: 12px;
+  }
+  .agenda:active { background: rgba(11, 21, 48, 0.25); }
   .melding.fout { background: var(--nacht); border: 2px solid var(--roze); border-radius: 8px; padding: 8px 10px; }
 
   .lijstblok { margin-top: 32px; }
@@ -188,6 +196,7 @@
 
       <button class="knop" id="knop" type="submit">Schrijf ons in</button>
       <p class="melding" id="melding" role="status" aria-live="polite"></p>
+      <a class="agenda" id="agenda" href="agenda.ics" hidden>Voeg toe aan agenda</a>
     </form>
   </section>
 
@@ -219,6 +228,7 @@ const INSTELLINGEN = {
 const el = id => document.getElementById(id);
 const formulier = el("formulier"), speler1 = el("speler1"), speler2 = el("speler2");
 const zoekt = el("zoekt"), knop = el("knop"), melding = el("melding");
+const agenda = el("agenda");
 const proefversie = !INSTELLINGEN.scriptUrl;
 const PROEFSLEUTEL = "kotc-proef-" + INSTELLINGEN.editie;
 
@@ -291,6 +301,7 @@ formulier.addEventListener("submit", async gebeurtenis => {
   gebeurtenis.preventDefault();
   melding.textContent = "";
   melding.className = "melding";
+  agenda.hidden = true;
   if (el("website").value) return;
 
   const inschrijving = {
@@ -315,6 +326,7 @@ formulier.addEventListener("submit", async gebeurtenis => {
     melding.textContent = inschrijving.zoekt
       ? "Je staat erop! We koppelen je aan een partner."
       : "Jullie staan erop! Tot vrijdag.";
+    agenda.hidden = !agendaKlopt;
     formulier.reset();
     speler2.disabled = false;
   } catch (fout) {
@@ -324,6 +336,14 @@ formulier.addEventListener("submit", async gebeurtenis => {
     knop.textContent = zoekt.checked ? "Schrijf mij in" : "Schrijf ons in";
   }
 });
+
+// De agendaknop verschijnt alleen als agenda.ics over deze editie gaat,
+// zodat niemand per ongeluk een oude datum in zijn agenda zet.
+let agendaKlopt = false;
+fetch("agenda.ics")
+  .then(antwoord => antwoord.ok ? antwoord.text() : "")
+  .then(tekst => { agendaKlopt = tekst.includes("DTSTART:" + INSTELLINGEN.editie.replaceAll("-", "") + "T"); })
+  .catch(() => {});
 
 el("proef").hidden = !proefversie;
 haalLijst()
