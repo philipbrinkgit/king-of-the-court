@@ -6,11 +6,11 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:king-of-the-court-2027-01-08@king-of-the-court.netlify.app
 DTSTAMP:20261219T120000Z
-DTSTART:20270108T190000
+DTSTART:20270108T193000
 DTEND:20270108T230000
 SUMMARY:King of the Court
 LOCATION:ATC Kadoelen\, Sportpark Kadoelen 3\, 1035 NB Amsterdam
-DESCRIPTION:Inloop 19:00\, start 20:00.\nhttps://king-of-the-court.netlify.app/
+DESCRIPTION:Inloop 19:30\, start 20:00.\nhttps://king-of-the-court.netlify.app/
 URL:https://king-of-the-court.netlify.app/
 END:VEVENT
 END:VCALENDAR
