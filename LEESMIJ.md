@@ -27,7 +27,9 @@ De pagina staat op **https://king-of-the-court.netlify.app/**. Dat is de link di
 
 Netlify haalt de pagina uit de repository `philipbrinkgit/king-of-the-court` op GitHub. Na elke push in GitHub Desktop staat de nieuwe versie binnen een minuut online; daar hoef je niets voor te doen.
 
-Dezelfde pagina staat ook nog op `https://philipbrinkgit.github.io/king-of-the-court/` (GitHub Pages).
+GitHub Pages staat uit: het oude adres `philipbrinkgit.github.io/king-of-the-court/` werkt niet meer.
+
+Rechtsonder op de pagina staat een balkje "Powered by Netlify". Dat hoort bij het gratis abonnement en kan alleen met een betaald abonnement uit.
 
 ## Per editie
 
