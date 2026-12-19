@@ -16,11 +16,11 @@
 <style>
   :root {
     --nacht: #0b1530;
-    --nacht-licht: #16234a;
-    --geel: #eef58a;
-    --zeegroen: #1fa6a0;
-    --roze: #ff4fa3;
-    --gravel: #c8652f;
+    /* Gemeten uit de outfits op de affiche. */
+    --geel: #f0f787;
+    --roze: #fa6aa8;
+    --blauw: #49cdd2;
+    --paars: #7a59ce;
     --wit: #fdfdf3;
   }
   * { box-sizing: border-box; }
@@ -51,8 +51,8 @@
     margin: 0 0 12px;
     font-size: 30px;
     line-height: 1.1;
-    color: var(--geel);
-    text-shadow: 3px 3px 0 var(--zeegroen);
+    color: var(--wit);
+    text-shadow: 3px 3px 0 var(--blauw);
   }
 
   .intro { margin: 20px 0 8px; font-size: 18px; }
@@ -61,20 +61,25 @@
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   }
   .feiten li {
-    background: var(--nacht-licht);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 9px 12px;
+    border: 3px solid;
   }
-  .feiten span { display: block; font-size: 13px; color: var(--geel); text-transform: uppercase; letter-spacing: 0.6px; }
+  .feiten li:nth-child(1) { border-color: var(--roze); }
+  .feiten li:nth-child(2) { border-color: var(--geel); }
+  .feiten li:nth-child(3) { border-color: var(--blauw); }
+  .feiten li:nth-child(4) { border-color: var(--paars); }
+  .feiten span { display: block; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
   .feiten strong { font-size: 17px; }
 
   .kaart {
     margin-top: 28px;
-    background: var(--gravel);
+    background: var(--paars);
     border: 3px solid var(--geel);
     border-radius: 16px;
     padding: 20px 16px;
   }
+  .kaart h2 { text-shadow: 3px 3px 0 var(--roze); }
   label { display: block; font-weight: 600; margin: 14px 0 6px; }
   input[type="text"] {
     width: 100%;
@@ -96,27 +101,27 @@
     margin-top: 20px;
     padding: 14px 12px;
     font-size: 24px;
-    color: var(--nacht);
-    background: var(--geel);
-    border: 2px solid var(--nacht);
+    color: var(--wit);
+    background: var(--nacht);
+    border: 2px solid var(--geel);
     border-radius: 12px;
-    box-shadow: 4px 4px 0 var(--nacht);
+    box-shadow: 4px 4px 0 var(--geel);
     cursor: pointer;
   }
-  .knop:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--nacht); }
+  .knop:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--geel); }
   .knop:disabled { opacity: 0.6; cursor: default; }
 
   .melding { margin: 14px 0 0; font-weight: 600; min-height: 1.45em; }
-  .melding.fout { color: var(--nacht); background: var(--geel); border-radius: 8px; padding: 8px 10px; }
+  .melding.fout { background: var(--nacht); border: 2px solid var(--roze); border-radius: 8px; padding: 8px 10px; }
 
   .lijstblok { margin-top: 32px; }
-  .teller { color: var(--geel); }
+  .teller { color: var(--wit); }
   ol.duos { margin: 0; padding: 0; list-style: none; counter-reset: duo; }
   ol.duos li {
     counter-increment: duo;
     display: flex; align-items: baseline; gap: 12px;
     padding: 11px 0;
-    border-bottom: 1px solid rgba(238, 245, 138, 0.25);
+    border-bottom: 1px solid rgba(73, 205, 210, 0.35);
     overflow-wrap: anywhere;
   }
   ol.duos li::before {
@@ -127,16 +132,19 @@
     color: var(--roze);
     min-width: 24px;
   }
+  ol.duos li:nth-child(4n+2)::before { color: var(--geel); }
+  ol.duos li:nth-child(4n+3)::before { color: var(--blauw); }
+  ol.duos li:nth-child(4n+4)::before { color: var(--paars); }
   .leeg { color: rgba(253, 253, 243, 0.75); }
-  h3 { margin: 26px 0 4px; font-size: 16px; color: var(--geel); text-transform: uppercase; letter-spacing: 0.6px; }
+  h3 { margin: 26px 0 4px; font-size: 16px; color: var(--wit); text-transform: uppercase; letter-spacing: 0.6px; }
   ul.zoekers { margin: 0; padding: 0; list-style: none; }
   ul.zoekers li { padding: 8px 0; overflow-wrap: anywhere; }
 
   .straks { margin-top: 36px; font-size: 15px; color: rgba(253, 253, 243, 0.8); }
-  .straks strong { color: var(--geel); }
+  .straks strong { color: var(--wit); }
   .proef {
     margin: 0 0 12px; padding: 8px 12px;
-    background: var(--roze); color: var(--nacht);
+    border: 2px solid var(--roze);
     border-radius: 10px; font-size: 14px; font-weight: 600;
   }
   [hidden] { display: none !important; }
