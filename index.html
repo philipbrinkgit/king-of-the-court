@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King of the Court · inschrijven</title>
+<meta name="description" content="Schrijf je in als duo voor King of the Court bij ATC Kadoelen.">
+<!-- Voorbeeld dat WhatsApp toont als je de link deelt. Klopt het adres niet, pas het dan hier aan. -->
+<meta property="og:title" content="King of the Court · vrijdag 8 januari">
+<meta property="og:description" content="Schrijf je in als duo. Gratis, en de koekjescup staat klaar.">
+<meta property="og:image" content="https://philipbrinkgit.github.io/king-of-the-court/affiche.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nacht: #0b1530;
+    --nacht-licht: #16234a;
+    --geel: #eef58a;
+    --zeegroen: #1fa6a0;
+    --roze: #ff4fa3;
+    --gravel: #c8652f;
+    --wit: #fdfdf3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--nacht);
+    color: var(--wit);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .pagina { max-width: 640px; margin: 0 auto; padding: 12px 16px 48px; }
+  .affiche { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+  h1, h2, .knop {
+    font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  h1 {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--geel);
+    text-shadow: 3px 3px 0 var(--zeegroen);
+  }
+
+  .intro { margin: 20px 0 8px; font-size: 18px; }
+  .feiten {
+    list-style: none; margin: 16px 0 0; padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .feiten li {
+    background: var(--nacht-licht);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .feiten span { display: block; font-size: 13px; color: var(--geel); text-transform: uppercase; letter-spacing: 0.6px; }
+  .feiten strong { font-size: 17px; }
+
+  .kaart {
+    margin-top: 28px;
+    background: var(--gravel);
+    border: 3px solid var(--geel);
+    border-radius: 16px;
+    padding: 20px 16px;
+  }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input[type="text"] {
+    width: 100%;
+    font: inherit;
+    padding: 13px 12px;
+    border: 2px solid var(--nacht);
+    border-radius: 10px;
+    background: var(--wit);
+    color: var(--nacht);
+  }
+  input[type="text"]:focus { outline: 3px solid var(--geel); outline-offset: 1px; }
+  input[type="text"]:disabled { opacity: 0.45; }
+  .vink { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 400; }
+  .vink input { width: 22px; height: 22px; accent-color: var(--nacht); flex: none; }
+  .val { position: absolute; left: -9999px; }
+
+  .knop {
+    display: block; width: 100%;
+    margin-top: 20px;
+    padding: 14px 12px;
+    font-size: 24px;
+    color: var(--nacht);
+    background: var(--geel);
+    border: 2px solid var(--nacht);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--nacht);
+    cursor: pointer;
+  }
+  .knop:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--nacht); }
+  .knop:disabled { opacity: 0.6; cursor: default; }
+
+  .melding { margin: 14px 0 0; font-weight: 600; min-height: 1.45em; }
+  .melding.fout { color: var(--nacht); background: var(--geel); border-radius: 8px; padding: 8px 10px; }
+
+  .lijstblok { margin-top: 32px; }
+  .teller { color: var(--geel); }
+  ol.duos { margin: 0; padding: 0; list-style: none; counter-reset: duo; }
+  ol.duos li {
+    counter-increment: duo;
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(238, 245, 138, 0.25);
+    overflow-wrap: anywhere;
+  }
+  ol.duos li::before {
+    content: counter(duo);
+    font-family: "Anton", Impact, sans-serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--roze);
+    min-width: 24px;
+  }
+  .leeg { color: rgba(253, 253, 243, 0.75); }
+  h3 { margin: 26px 0 4px; font-size: 16px; color: var(--geel); text-transform: uppercase; letter-spacing: 0.6px; }
+  ul.zoekers { margin: 0; padding: 0; list-style: none; }
+  ul.zoekers li { padding: 8px 0; overflow-wrap: anywhere; }
+
+  .straks { margin-top: 36px; font-size: 15px; color: rgba(253, 253, 243, 0.8); }
+  .straks strong { color: var(--geel); }
+  .proef {
+    margin: 0 0 12px; padding: 8px 12px;
+    background: var(--roze); color: var(--nacht);
+    border-radius: 10px; font-size: 14px; font-weight: 600;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <p class="proef" id="proef" hidden>Proefversie: inschrijvingen blijven alleen op dit toestel staan.</p>
+
+  <img class="affiche" src="affiche.jpg" width="1000" height="562"
+       alt="King of the Court, vrijdag 8 januari">
+  <h1>King of the Court · vrijdag 8 januari</h1>
+
+  <p class="intro">Nieuw jaar, nieuwe kans op de enige prijs die er echt toe doet: de koekjescup. Zoek een dubbelpartner en schrijf je in.</p>
+
+  <ul class="feiten">
+    <li><span>Waar</span><strong>ATC Kadoelen</strong></li>
+    <li><span>Kosten</span><strong>Gratis</strong></li>
+    <li><span>Inloop</span><strong>19:00</strong></li>
+    <li><span>Start</span><strong>20:00</strong></li>
+  </ul>
+
+  <section class="kaart" aria-labelledby="kop-inschrijven">
+    <h2 id="kop-inschrijven">Schrijf je in</h2>
+    <form id="formulier" novalidate>
+      <label for="speler1">Jouw naam</label>
+      <input type="text" id="speler1" name="speler1" maxlength="40" autocomplete="name" required>
+
+      <label for="speler2">Naam van je partner</label>
+      <input type="text" id="speler2" name="speler2" maxlength="40" autocomplete="off">
+
+      <label class="vink">
+        <input type="checkbox" id="zoekt" name="zoekt">
+        Ik zoek nog een partner
+      </label>
+
+      <div class="val" aria-hidden="true">
+        <label for="website">Laat dit veld leeg</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="knop" id="knop" type="submit">Schrijf ons in</button>
+      <p class="melding" id="melding" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="lijstblok" aria-labelledby="kop-lijst">
+    <h2 id="kop-lijst">Wie doen er mee <span class="teller" id="teller"></span></h2>
+    <p class="leeg" id="lijst-status">Lijst laden…</p>
+    <ol class="duos" id="duos"></ol>
+    <div id="zoekers-blok" hidden>
+      <h3>Zoeken nog een partner</h3>
+      <ul class="zoekers" id="zoekers"></ul>
+    </div>
+  </section>
+
+  <p class="straks">Wij regelen de ballen, drankjes zijn voor eigen rekening.<br>
+  Ook alvast voor in de agenda: <strong>vrijdag 5 februari</strong> en <strong>zaterdag 6 maart</strong>.</p>
+</main>
+
+<script>
+// ─── Instellingen: dit is het enige wat je per editie aanpast ───────────────
+const INSTELLINGEN = {
+  // De datum van deze editie. Een nieuwe datum geeft vanzelf een lege lijst.
+  editie: "2027-01-08",
+  // Het adres van het script in het Google-spreadsheet (zie LEESMIJ.md).
+  // Zolang dit leeg is, draait de pagina als proefversie.
+  scriptUrl: ""
+};
+// ────────────────────────────────────────────────────────────────────────────
+
+const el = id => document.getElementById(id);
+const formulier = el("formulier"), speler1 = el("speler1"), speler2 = el("speler2");
+const zoekt = el("zoekt"), knop = el("knop"), melding = el("melding");
+const proefversie = !INSTELLINGEN.scriptUrl;
+const PROEFSLEUTEL = "kotc-proef-" + INSTELLINGEN.editie;
+
+function netjes(tekst) {
+  return String(tekst || "").replace(/\s+/g, " ").trim().slice(0, 40);
+}
+
+function toonLijst(gegevens) {
+  const duos = gegevens.duos || [], zoekers = gegevens.zoekers || [];
+  const lijst = el("duos"), zoeklijst = el("zoekers");
+  lijst.replaceChildren();
+  zoeklijst.replaceChildren();
+  for (const duo of duos) {
+    const li = document.createElement("li");
+    const tekst = document.createElement("span");
+    tekst.textContent = duo.a + " & " + duo.b;
+    li.append(tekst);
+    lijst.append(li);
+  }
+  for (const zoeker of zoekers) {
+    const li = document.createElement("li");
+    li.textContent = zoeker.a;
+    zoeklijst.append(li);
+  }
+  el("teller").textContent = duos.length ? "(" + duos.length + ")" : "";
+  el("lijst-status").hidden = duos.length > 0;
+  el("lijst-status").textContent = "Nog niemand. Wees het eerste duo!";
+  el("zoekers-blok").hidden = zoekers.length === 0;
+}
+
+function proefLijst() {
+  try { return JSON.parse(localStorage.getItem(PROEFSLEUTEL)) || { duos: [], zoekers: [] }; }
+  catch (fout) { return { duos: [], zoekers: [] }; }
+}
+
+async function haalLijst() {
+  if (proefversie) return { ok: true, ...proefLijst() };
+  const antwoord = await fetch(INSTELLINGEN.scriptUrl + "?editie=" + encodeURIComponent(INSTELLINGEN.editie));
+  return antwoord.json();
+}
+
+async function verstuur(inschrijving) {
+  if (proefversie) {
+    const lijst = proefLijst();
+    if (inschrijving.zoekt) lijst.zoekers.push({ a: inschrijving.speler1 });
+    else lijst.duos.push({ a: inschrijving.speler1, b: inschrijving.speler2 });
+    try { localStorage.setItem(PROEFSLEUTEL, JSON.stringify(lijst)); } catch (fout) {}
+    return { ok: true, ...lijst };
+  }
+  // Zonder eigen Content-Type, zodat de browser het verzoek zonder omweg doorlaat.
+  const antwoord = await fetch(INSTELLINGEN.scriptUrl, {
+    method: "POST",
+    body: JSON.stringify(inschrijving)
+  });
+  return antwoord.json();
+}
+
+function zegFout(tekst) {
+  melding.textContent = tekst;
+  melding.className = "melding fout";
+}
+
+zoekt.addEventListener("change", () => {
+  speler2.disabled = zoekt.checked;
+  if (zoekt.checked) speler2.value = "";
+  knop.textContent = zoekt.checked ? "Schrijf mij in" : "Schrijf ons in";
+});
+
+formulier.addEventListener("submit", async gebeurtenis => {
+  gebeurtenis.preventDefault();
+  melding.textContent = "";
+  melding.className = "melding";
+  if (el("website").value) return;
+
+  const inschrijving = {
+    editie: INSTELLINGEN.editie,
+    speler1: netjes(speler1.value),
+    speler2: zoekt.checked ? "" : netjes(speler2.value),
+    zoekt: zoekt.checked
+  };
+  if (!inschrijving.speler1) { zegFout("Vul je naam in."); speler1.focus(); return; }
+  if (!inschrijving.zoekt && !inschrijving.speler2) {
+    zegFout("Vul de naam van je partner in, of vink aan dat je er nog een zoekt.");
+    speler2.focus();
+    return;
+  }
+
+  knop.disabled = true;
+  knop.textContent = "Even geduld…";
+  try {
+    const resultaat = await verstuur(inschrijving);
+    if (!resultaat.ok) { zegFout(resultaat.fout || "Dat ging niet goed. Probeer het nog eens."); return; }
+    toonLijst(resultaat);
+    melding.textContent = inschrijving.zoekt
+      ? "Je staat erop! We koppelen je aan een partner."
+      : "Jullie staan erop! Tot vrijdag.";
+    formulier.reset();
+    speler2.disabled = false;
+  } catch (fout) {
+    zegFout("Geen verbinding. Probeer het zo nog eens.");
+  } finally {
+    knop.disabled = false;
+    knop.textContent = zoekt.checked ? "Schrijf mij in" : "Schrijf ons in";
+  }
+});
+
+el("proef").hidden = !proefversie;
+haalLijst()
+  .then(resultaat => {
+    if (resultaat.ok) toonLijst(resultaat);
+    else el("lijst-status").textContent = "De lijst laadt nu even niet.";
+  })
+  .catch(() => { el("lijst-status").textContent = "De lijst laadt nu even niet."; });
+</script>
+</body>
+</html>
